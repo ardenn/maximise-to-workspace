@@ -4,5 +4,5 @@
   "uuid": "maximise-to-workspace@ardenn.github.io",
   "version": 1,
   "url": "https://github.com/ardenn/maximise-to-workspace",
-  "shell-version": ["45", "46", "47", "48", "49", "50"]
+  "shell-version": ["50"]
 }

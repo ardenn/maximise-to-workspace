@@ -4,31 +4,49 @@ A GNOME Shell extension that moves maximised or fullscreen windows to a dedicate
 
 ## How it works
 
-- **Maximise or go fullscreen** - the window is moved to the first available empty workspace (or a newly created one), and focus follows it there.
-- **Unmaximise or exit fullscreen** - the window is returned to workspace 0 (the main workspace, displayed as "Workspace 1" in the GNOME UI), and the now-empty dedicated workspace is removed.
-- **Already alone** - if a window is the only one on its workspace when maximised, it stays put but is still tracked so it returns to the main workspace on unmaximise.
+- **Maximise or go fullscreen** - if the window shares its monitor with other windows, a new workspace is inserted
+  right after the current one and the window moves there, so the switch is always a single step.
+- **Unmaximise, exit fullscreen or close** - you are taken back to the workspace the window came from, and the inserted
+  workspace is removed.
+- **Already alone** - if a window is the only one on its monitor when maximised, it stays put.
 
-Workspace 0 is the permanent home for all non-prominent windows. The extension enforces this automatically.
+## Multiple monitors
+
+Only windows on the same monitor count towards crowding, so maximising a window on one monitor is unaffected by
+windows on another.
+
+- **Workspaces on all displays** (`org.gnome.mutter workspaces-only-on-primary` set to `false`) - windows on every
+  monitor are handled.
+- **Workspaces on primary display only** (the GNOME default) - secondary monitors have no workspaces of their own, so
+  windows there are left alone. A window that moves to a secondary monitor while relocated is simply forgotten.
 
 ## Features
 
 - Triggers on both GNOME maximise (`Super+↑`) and true fullscreen (e.g. `F11`, video players)
-- Works across all monitors - no primary-monitor restriction
-- Cleans up empty workspaces when windows leave them
+- Per-monitor crowding checks on multi-monitor setups
+- Never moves you more than one workspace away
+- Only removes workspaces it created itself
 - No settings or configuration required
 - Handles windows that are already maximised or fullscreen when the extension is enabled
 
 ## Requirements
 
-- GNOME Shell 45 or later
+- GNOME Shell 50
 
 ## Installation
 
-### From GNOME Extensions
+### From a GitHub release
 
-Visit [extensions.gnome.org](https://extensions.gnome.org) and search for **Maximise to Workspace**. *(Coming soon.)*
+Download `maximise-to-workspace@ardenn.github.io.zip` from the
+[latest release](https://github.com/ardenn/maximise-to-workspace/releases/latest), then:
 
-### Manual
+```bash
+gnome-extensions install --force maximise-to-workspace@ardenn.github.io.zip
+```
+
+Log out and back in, then enable it as below.
+
+### From source
 
 ```bash
 git clone https://github.com/ardenn/maximise-to-workspace.git
@@ -36,7 +54,7 @@ ln -s "$PWD/maximise-to-workspace" \
   ~/.local/share/gnome-shell/extensions/maximise-to-workspace@ardenn.github.io
 ```
 
-Log out and back in (Wayland), or press `Alt+F2`, type `r`, and press `Enter` (X11). Then enable the extension:
+Log out and back in, then enable the extension:
 
 ```bash
 gnome-extensions enable maximise-to-workspace@ardenn.github.io
