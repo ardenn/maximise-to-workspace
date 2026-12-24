@@ -20,6 +20,17 @@ windows on another.
 - **Workspaces on primary display only** (the GNOME default) - secondary monitors have no workspaces of their own, so
   windows there are left alone. A window that moves to a secondary monitor while relocated is simply forgotten.
 
+To use the extension on every monitor, switch to workspaces on all displays:
+
+```bash
+gsettings set org.gnome.mutter workspaces-only-on-primary false
+```
+
+Or choose **Settings → Multitasking → Multi-Monitor → Workspaces on all displays**.
+
+In this mode GNOME switches workspaces on all monitors together, so relocating a window on one monitor also switches the
+others to the new workspace until you switch back or unmaximise.
+
 ## Features
 
 - Triggers on both GNOME maximise (`Super+↑`) and true fullscreen (e.g. `F11`, video players)
